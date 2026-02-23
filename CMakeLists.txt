@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.12...3.31)
+cmake_minimum_required(VERSION 3.12...4.2.0)
 
 if(NOT (CMAKE_BUILD_TYPE OR CMAKE_CONFIGURATION_TYPES OR DEFINED ENV{CFLAGS} OR DEFINED ENV{CXXFLAGS}))
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose the type of build, options are: None Debug Release RelWithDebInfo")
@@ -24,7 +24,7 @@ option(ENABLE_MULTITHREADING "Enable multithreading if pthread or C11 threads ar
 
 set(VERSION ${PROJECT_VERSION})
 
-if(NOT UNIX)
+if(NOT UNIX AND PROJECT_IS_TOP_LEVEL)
     # This is to make sure testing works when building with a DLL
     set (CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/objs)
     set (CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/objs)
